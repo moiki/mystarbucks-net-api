@@ -1,0 +1,59 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+
+## .NET / NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Test / coverage
+TestResult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Environment / secrets
+*.env
+*.env.*
+appsettings.*.local.json
+
+## Databases (local)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Rider / misc
+*.DotSettings.user
+_ReSharper*/
+*.ReSharper.user
+
+## Publish
+publish/
+out/
+
+## Local IDE
+.openidea/

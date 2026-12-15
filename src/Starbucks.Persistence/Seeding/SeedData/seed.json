@@ -1,0 +1,717 @@
+{
+  "categories": [
+    {
+      "id": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "name": "Espresso",
+      "description": "Espresso-based hot drinks."
+    },
+    {
+      "id": "9126ed7f-f9c5-5c17-a53a-717c20587755",
+      "name": "Brewed Coffee",
+      "description": "Freshly brewed hot coffee."
+    },
+    {
+      "id": "4daf792a-679b-5e0b-9a35-281b5ba0ba9c",
+      "name": "Cold Brew",
+      "description": "Slow-steeped cold coffee drinks."
+    },
+    {
+      "id": "3596388a-2f62-567e-acc4-ed1939617154",
+      "name": "Frappuccino",
+      "description": "Blended iced drinks."
+    },
+    {
+      "id": "f591909a-4e74-56c4-9d1b-0176b325c016",
+      "name": "Refreshers",
+      "description": "Fruity and refreshing iced drinks."
+    },
+    {
+      "id": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "name": "Hot Tea",
+      "description": "Hot tea and tea lattes."
+    },
+    {
+      "id": "f3e6ddc5-2d4f-5631-a114-d7aeec76c289",
+      "name": "Iced Tea",
+      "description": "Iced tea and tea blends."
+    },
+    {
+      "id": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "name": "Seasonal",
+      "description": "Limited-time seasonal favorites."
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+      "name": "Espresso"
+    },
+    {
+      "id": "4b342f51-f600-514c-b9f4-3372a52bd403",
+      "name": "Decaf Espresso"
+    },
+    {
+      "id": "3d703443-d3fa-580e-afe2-3577265a722d",
+      "name": "Brewed Coffee"
+    },
+    {
+      "id": "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3",
+      "name": "Cold Brew"
+    },
+    {
+      "id": "64204218-ee55-57fc-8cd1-f9540d68878b",
+      "name": "Milk"
+    },
+    {
+      "id": "26203eac-9b92-55ec-b4d2-898a5149129c",
+      "name": "Oat Milk"
+    },
+    {
+      "id": "aeeb7318-0ba1-50ec-a04f-bdb50b7d2984",
+      "name": "Almond Milk"
+    },
+    {
+      "id": "dfd316d7-19fc-58b3-a1e6-202224873ba9",
+      "name": "Soy Milk"
+    },
+    {
+      "id": "778aaf2c-5bbd-5f85-9692-d8b0fec00052",
+      "name": "Coconut Milk"
+    },
+    {
+      "id": "295bb3b3-0442-5bf9-85c7-52c073255471",
+      "name": "Vanilla Syrup"
+    },
+    {
+      "id": "56c8bccb-492c-5b53-b629-6a83bc01e49c",
+      "name": "Caramel Syrup"
+    },
+    {
+      "id": "fa1f0efc-827e-5777-8198-53cd426098f2",
+      "name": "Hazelnut Syrup"
+    },
+    {
+      "id": "3b907afc-71c9-549e-9017-c3c3d0043181",
+      "name": "Classic Syrup"
+    },
+    {
+      "id": "37616302-016a-5ace-a429-1573781b8c93",
+      "name": "Brown Sugar Syrup"
+    },
+    {
+      "id": "687493bf-6237-5cf3-8888-0e69c1b7b482",
+      "name": "Mocha Sauce"
+    },
+    {
+      "id": "67072eb8-ff08-50dc-b05b-2dfdfeab8cbb",
+      "name": "White Mocha Sauce"
+    },
+    {
+      "id": "ae311f73-4417-5f5f-930b-ac16d03a4ac7",
+      "name": "Caramel Drizzle"
+    },
+    {
+      "id": "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+      "name": "Whipped Cream"
+    },
+    {
+      "id": "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+      "name": "Ice"
+    },
+    {
+      "id": "b8aeed95-f845-599e-9322-89ca09c55bac",
+      "name": "Water"
+    },
+    {
+      "id": "bf62a725-70fa-570c-8b96-1a4fccb67d31",
+      "name": "Chai"
+    },
+    {
+      "id": "1fd8efbd-e662-569f-b289-f52fbbf63eb2",
+      "name": "Matcha"
+    },
+    {
+      "id": "01f39630-69dc-5604-acfc-d63773b40553",
+      "name": "Strawberry Puree"
+    },
+    {
+      "id": "95cabd93-8922-5b42-9d41-be86ad7fbe29",
+      "name": "Lemonade"
+    },
+    {
+      "id": "877c918b-0103-5f21-90a7-d75b0dcde5ba",
+      "name": "Peach Syrup"
+    },
+    {
+      "id": "19a7786b-3a4b-5172-a14c-e10f2dc0ddd9",
+      "name": "Raspberry Syrup"
+    },
+    {
+      "id": "3787d269-843d-5981-9909-51935b75fbc1",
+      "name": "Cinnamon"
+    },
+    {
+      "id": "3e55202c-3c53-52dd-af86-8302578c261b",
+      "name": "Nutmeg"
+    },
+    {
+      "id": "dc8d1842-8341-536f-96e9-0b8c33a6c25a",
+      "name": "Java Chips"
+    },
+    {
+      "id": "baa0e3d2-985c-5191-a83c-746d4aa08f85",
+      "name": "Salted Caramel"
+    },
+    {
+      "id": "a107db6a-a7c7-5cef-8f6d-3fd73c9567ee",
+      "name": "Honey"
+    },
+    {
+      "id": "2d956589-bee6-5fd3-8519-8ddeb6b012a4",
+      "name": "Berry Blend"
+    },
+    {
+      "id": "2451c480-1076-532d-95a6-5101d15c2372",
+      "name": "Pumpkin Spice Sauce"
+    },
+    {
+      "id": "cae6d1e4-2622-5f0a-9f22-5d457cd767dc",
+      "name": "Peppermint Syrup"
+    },
+    {
+      "id": "921d78f7-036b-5e6e-b7bd-44fdc4ff1dab",
+      "name": "Caramel Brulee Sauce"
+    },
+    {
+      "id": "5ea6bfa6-da60-56bc-990e-1226548f6beb",
+      "name": "Gingerbread Syrup"
+    },
+    {
+      "id": "a90930e8-295f-595b-8821-8a1c7ec2c162",
+      "name": "Irish Cream Syrup"
+    },
+    {
+      "id": "0e2a9efd-a225-544b-99df-a294c3eed5b8",
+      "name": "Vanilla Bean Powder"
+    }
+  ],
+  "coffees": [
+    {
+      "id": "c8544aef-ceac-5873-a617-bef8cac68085",
+      "name": "Espresso Solo",
+      "description": "A single shot of rich espresso.",
+      "price": 2.45,
+      "image": "espresso-solo.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c"
+      ]
+    },
+    {
+      "id": "e0f5f660-4dc7-5589-bed7-2aba7fd99936",
+      "name": "Espresso Doppio",
+      "description": "Two shots of rich espresso.",
+      "price": 2.95,
+      "image": "espresso-doppio.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c"
+      ]
+    },
+    {
+      "id": "300e005c-bc16-51fa-a132-6c007ddfe826",
+      "name": "Americano",
+      "description": "Espresso with hot water.",
+      "price": 3.25,
+      "image": "americano.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "b8aeed95-f845-599e-9322-89ca09c55bac"
+      ]
+    },
+    {
+      "id": "0ca940a5-69fd-5064-aa5c-4dcadb5995bf",
+      "name": "Latte",
+      "description": "Espresso with steamed milk.",
+      "price": 4.45,
+      "image": "latte.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "ba313f5b-a9d2-5a63-bc73-0dd0e6458c84",
+      "name": "Cappuccino",
+      "description": "Espresso with steamed milk and foam.",
+      "price": 4.45,
+      "image": "cappuccino.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "41daa95a-8d6c-5e43-ad00-f8447708ab83",
+      "name": "Flat White",
+      "description": "Ristretto shots with steamed whole milk.",
+      "price": 4.65,
+      "image": "flat-white.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "db2ffa0b-6680-53c2-a712-1544d9383e9c",
+      "name": "Caramel Macchiato",
+      "description": "Vanilla, milk, espresso and caramel drizzle.",
+      "price": 5.25,
+      "image": "caramel-macchiato.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "295bb3b3-0442-5bf9-85c7-52c073255471",
+        "ae311f73-4417-5f5f-930b-ac16d03a4ac7"
+      ]
+    },
+    {
+      "id": "394c1be4-09bf-56a7-ba66-6dfbb5ea4145",
+      "name": "Vanilla Latte",
+      "description": "Latte with vanilla syrup.",
+      "price": 4.95,
+      "image": "vanilla-latte.png",
+      "categoryId": "e0222ea5-e969-5826-89e0-cbe677600a2f",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "295bb3b3-0442-5bf9-85c7-52c073255471"
+      ]
+    },
+    {
+      "id": "d72fd714-d16c-5613-a221-63490126c69e",
+      "name": "Pike Place Roast",
+      "description": "Medium roast brewed coffee.",
+      "price": 3.15,
+      "image": "pike-place-roast.png",
+      "categoryId": "9126ed7f-f9c5-5c17-a53a-717c20587755",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d"
+      ]
+    },
+    {
+      "id": "02356606-86af-5778-bba6-e705d207fd3a",
+      "name": "Blonde Roast",
+      "description": "Light roast brewed coffee.",
+      "price": 3.15,
+      "image": "blonde-roast.png",
+      "categoryId": "9126ed7f-f9c5-5c17-a53a-717c20587755",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d"
+      ]
+    },
+    {
+      "id": "7a74952d-b2ad-5774-9bf8-f04c1eee14ce",
+      "name": "Dark Roast",
+      "description": "Dark roast brewed coffee.",
+      "price": 3.15,
+      "image": "dark-roast.png",
+      "categoryId": "9126ed7f-f9c5-5c17-a53a-717c20587755",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d"
+      ]
+    },
+    {
+      "id": "23cfd7b3-160e-5c5e-8734-2d92a38ffbcd",
+      "name": "Caffe Misto",
+      "description": "Brewed coffee with steamed milk.",
+      "price": 3.95,
+      "image": "caffe-misto.png",
+      "categoryId": "9126ed7f-f9c5-5c17-a53a-717c20587755",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "eb1e3eac-0524-55c2-90f7-bdc2d6a77d35",
+      "name": "Cold Brew",
+      "description": "Slow-steeped cold brew coffee.",
+      "price": 4.25,
+      "image": "cold-brew.png",
+      "categoryId": "4daf792a-679b-5e0b-9a35-281b5ba0ba9c",
+      "ingredientIds": [
+        "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "e7845e75-f287-532a-8708-2a5f8224bb16",
+      "name": "Vanilla Sweet Cream Cold Brew",
+      "description": "Cold brew with vanilla sweet cream.",
+      "price": 4.95,
+      "image": "vanilla-sweet-cream-cold-brew.png",
+      "categoryId": "4daf792a-679b-5e0b-9a35-281b5ba0ba9c",
+      "ingredientIds": [
+        "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+        "295bb3b3-0442-5bf9-85c7-52c073255471",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "111e31e5-f614-5237-abcf-628b7b53e5c3",
+      "name": "Nitro Cold Brew",
+      "description": "Nitrogen-infused cold brew.",
+      "price": 4.75,
+      "image": "nitro-cold-brew.png",
+      "categoryId": "4daf792a-679b-5e0b-9a35-281b5ba0ba9c",
+      "ingredientIds": [
+        "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3"
+      ]
+    },
+    {
+      "id": "692fa66b-b0f9-5fc8-9d28-679107514ded",
+      "name": "Salted Caramel Cold Brew",
+      "description": "Cold brew with salted caramel and cream.",
+      "price": 5.25,
+      "image": "salted-caramel-cold-brew.png",
+      "categoryId": "4daf792a-679b-5e0b-9a35-281b5ba0ba9c",
+      "ingredientIds": [
+        "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+        "baa0e3d2-985c-5191-a83c-746d4aa08f85",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "34214a51-1e08-5836-be97-7c7d4ea8cd10",
+      "name": "Caramel Frappuccino",
+      "description": "Blended coffee, caramel and whipped cream.",
+      "price": 5.45,
+      "image": "caramel-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "56c8bccb-492c-5b53-b629-6a83bc01e49c",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "968605fe-8996-5042-8aad-27c82afa9f1b",
+      "name": "Mocha Frappuccino",
+      "description": "Blended coffee, mocha and whipped cream.",
+      "price": 5.45,
+      "image": "mocha-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "687493bf-6237-5cf3-8888-0e69c1b7b482",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "7170557b-42f0-5ae1-81bd-10e646795727",
+      "name": "Vanilla Bean Frappuccino",
+      "description": "Blended vanilla bean creme frappuccino.",
+      "price": 5.25,
+      "image": "vanilla-bean-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "0e2a9efd-a225-544b-99df-a294c3eed5b8",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "3e14308a-b424-5086-adc9-7cfa2badfb4d",
+      "name": "Java Chip Frappuccino",
+      "description": "Mocha frappuccino with chocolate chips.",
+      "price": 5.75,
+      "image": "java-chip-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "3d703443-d3fa-580e-afe2-3577265a722d",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "687493bf-6237-5cf3-8888-0e69c1b7b482",
+        "dc8d1842-8341-536f-96e9-0b8c33a6c25a",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "64829d72-188e-5b51-9f96-d7be0c88951d",
+      "name": "Strawberry Creme Frappuccino",
+      "description": "Blended strawberry and creme.",
+      "price": 5.45,
+      "image": "strawberry-creme-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "01f39630-69dc-5604-acfc-d63773b40553",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "3820062c-22ae-5059-a743-af753e0f2b65",
+      "name": "Matcha Frappuccino",
+      "description": "Blended matcha and milk.",
+      "price": 5.65,
+      "image": "matcha-frappuccino.png",
+      "categoryId": "3596388a-2f62-567e-acc4-ed1939617154",
+      "ingredientIds": [
+        "1fd8efbd-e662-569f-b289-f52fbbf63eb2",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "2b7a5baf-1e72-50d6-90f3-3f5a7e214106",
+      "name": "Strawberry Acai Refresher",
+      "description": "Strawberry and acai refresher.",
+      "price": 4.45,
+      "image": "strawberry-acai-refresher.png",
+      "categoryId": "f591909a-4e74-56c4-9d1b-0176b325c016",
+      "ingredientIds": [
+        "01f39630-69dc-5604-acfc-d63773b40553",
+        "95cabd93-8922-5b42-9d41-be86ad7fbe29",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "daad3481-be62-5815-a649-5511378af930",
+      "name": "Mango Dragonfruit Refresher",
+      "description": "Mango dragonfruit refresher.",
+      "price": 4.45,
+      "image": "mango-dragonfruit-refresher.png",
+      "categoryId": "f591909a-4e74-56c4-9d1b-0176b325c016",
+      "ingredientIds": [
+        "2d956589-bee6-5fd3-8519-8ddeb6b012a4",
+        "95cabd93-8922-5b42-9d41-be86ad7fbe29",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "14f653a1-25fa-5d5e-873f-522062ed529f",
+      "name": "Pink Drink",
+      "description": "Strawberry refresher with coconut milk.",
+      "price": 4.95,
+      "image": "pink-drink.png",
+      "categoryId": "f591909a-4e74-56c4-9d1b-0176b325c016",
+      "ingredientIds": [
+        "01f39630-69dc-5604-acfc-d63773b40553",
+        "95cabd93-8922-5b42-9d41-be86ad7fbe29",
+        "778aaf2c-5bbd-5f85-9692-d8b0fec00052",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "322312f9-ccc1-51bb-825a-13351c0bf007",
+      "name": "Dragon Drink",
+      "description": "Mango dragonfruit refresher with coconut milk.",
+      "price": 4.95,
+      "image": "dragon-drink.png",
+      "categoryId": "f591909a-4e74-56c4-9d1b-0176b325c016",
+      "ingredientIds": [
+        "2d956589-bee6-5fd3-8519-8ddeb6b012a4",
+        "95cabd93-8922-5b42-9d41-be86ad7fbe29",
+        "778aaf2c-5bbd-5f85-9692-d8b0fec00052",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "0c3ee18b-f844-5e03-8036-46c27b958c1a",
+      "name": "Chai Latte",
+      "description": "Spiced chai with steamed milk.",
+      "price": 4.45,
+      "image": "chai-latte.png",
+      "categoryId": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "ingredientIds": [
+        "bf62a725-70fa-570c-8b96-1a4fccb67d31",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "c8b73f22-e8dc-501a-81c5-7c534604b6db",
+      "name": "Matcha Latte",
+      "description": "Matcha whisked with steamed milk.",
+      "price": 4.65,
+      "image": "matcha-latte.png",
+      "categoryId": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "ingredientIds": [
+        "1fd8efbd-e662-569f-b289-f52fbbf63eb2",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    },
+    {
+      "id": "08bc5193-c4c3-5382-b57b-1c88339708c3",
+      "name": "Earl Grey Tea",
+      "description": "Bergamot black tea.",
+      "price": 2.95,
+      "image": "earl-grey-tea.png",
+      "categoryId": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac"
+      ]
+    },
+    {
+      "id": "3c476ccc-f842-559f-89d0-322ce1886fa3",
+      "name": "Mint Majesty Tea",
+      "description": "Mint and lemon verbena tea.",
+      "price": 2.95,
+      "image": "mint-majesty-tea.png",
+      "categoryId": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac"
+      ]
+    },
+    {
+      "id": "7fd7527a-a961-5384-b930-5f55eb6e8907",
+      "name": "Honey Citrus Mint Tea",
+      "description": "Green tea with honey and lemonade.",
+      "price": 3.75,
+      "image": "honey-citrus-mint-tea.png",
+      "categoryId": "352da09e-b367-52b8-b34d-5e2981427f7a",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac",
+        "a107db6a-a7c7-5cef-8f6d-3fd73c9567ee",
+        "95cabd93-8922-5b42-9d41-be86ad7fbe29"
+      ]
+    },
+    {
+      "id": "c33be573-8a68-5f3e-9813-6883b56b99e4",
+      "name": "Iced Black Tea",
+      "description": "Iced black tea.",
+      "price": 3.25,
+      "image": "iced-black-tea.png",
+      "categoryId": "f3e6ddc5-2d4f-5631-a114-d7aeec76c289",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "4b63a555-05d3-5a59-8d02-8e3fb6037df6",
+      "name": "Iced Green Tea",
+      "description": "Iced green tea.",
+      "price": 3.25,
+      "image": "iced-green-tea.png",
+      "categoryId": "f3e6ddc5-2d4f-5631-a114-d7aeec76c289",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556"
+      ]
+    },
+    {
+      "id": "21aa4cc4-4e10-5675-af30-35e749dfd0cd",
+      "name": "Iced Peach Tea",
+      "description": "Iced tea with peach syrup.",
+      "price": 3.95,
+      "image": "iced-peach-tea.png",
+      "categoryId": "f3e6ddc5-2d4f-5631-a114-d7aeec76c289",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+        "877c918b-0103-5f21-90a7-d75b0dcde5ba"
+      ]
+    },
+    {
+      "id": "e8f3f7fc-5c53-5afc-b45e-76d038ddcbc4",
+      "name": "Iced Raspberry Tea",
+      "description": "Iced tea with raspberry syrup.",
+      "price": 3.95,
+      "image": "iced-raspberry-tea.png",
+      "categoryId": "f3e6ddc5-2d4f-5631-a114-d7aeec76c289",
+      "ingredientIds": [
+        "b8aeed95-f845-599e-9322-89ca09c55bac",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+        "19a7786b-3a4b-5172-a14c-e10f2dc0ddd9"
+      ]
+    },
+    {
+      "id": "ce587cc6-c3ee-5791-88e1-9621d6e8be88",
+      "name": "Pumpkin Spice Latte",
+      "description": "Espresso with pumpkin spice and steamed milk.",
+      "price": 5.75,
+      "image": "pumpkin-spice-latte.png",
+      "categoryId": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "2451c480-1076-532d-95a6-5101d15c2372",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "3787d269-843d-5981-9909-51935b75fbc1"
+      ]
+    },
+    {
+      "id": "d5a9e53b-b420-5193-9274-f3d786c61312",
+      "name": "Peppermint Mocha",
+      "description": "Espresso with mocha and peppermint.",
+      "price": 5.75,
+      "image": "peppermint-mocha.png",
+      "categoryId": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "687493bf-6237-5cf3-8888-0e69c1b7b482",
+        "cae6d1e4-2622-5f0a-9f22-5d457cd767dc",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8"
+      ]
+    },
+    {
+      "id": "15406aa7-47b7-5398-8f32-eafa5169c859",
+      "name": "Caramel Brulee Latte",
+      "description": "Espresso with caramel brulee sauce.",
+      "price": 5.75,
+      "image": "caramel-brulee-latte.png",
+      "categoryId": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "921d78f7-036b-5e6e-b7bd-44fdc4ff1dab",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8"
+      ]
+    },
+    {
+      "id": "096da865-527d-5477-b84d-a6a900095d7b",
+      "name": "Gingerbread Latte",
+      "description": "Espresso with gingerbread syrup.",
+      "price": 5.75,
+      "image": "gingerbread-latte.png",
+      "categoryId": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "ingredientIds": [
+        "9c973789-fc24-5488-8c2a-67b2b08e0b7c",
+        "64204218-ee55-57fc-8cd1-f9540d68878b",
+        "5ea6bfa6-da60-56bc-990e-1226548f6beb",
+        "caa182e4-9d0d-5be6-afc0-0d07f3b2c6e8",
+        "3e55202c-3c53-52dd-af86-8302578c261b"
+      ]
+    },
+    {
+      "id": "d4033f57-00c5-5837-865f-30f7b4706c07",
+      "name": "Irish Cream Cold Brew",
+      "description": "Cold brew with Irish cream syrup.",
+      "price": 5.45,
+      "image": "irish-cream-cold-brew.png",
+      "categoryId": "e87cc744-748a-5812-b79f-701fabb9a8c1",
+      "ingredientIds": [
+        "20f9fdbe-f3d2-559a-8bda-fe14bb93abf3",
+        "a14f46cf-1aa3-532c-ad6f-3de9b45ea556",
+        "a90930e8-295f-595b-8821-8a1c7ec2c162",
+        "64204218-ee55-57fc-8cd1-f9540d68878b"
+      ]
+    }
+  ]
+}
