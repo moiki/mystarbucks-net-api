@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/core/">
+    <Project Path="core/Core.Mappy/Core.Mappy.csproj" />
     <Project Path="core/Core.MediatOR/Core.MediatOR.csproj" />
   </Folder>
   <Folder Name="/src/">
