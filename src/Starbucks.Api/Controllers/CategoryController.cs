@@ -1,19 +1,16 @@
-using Core.Mappy.Interfaces;
 using Core.MediatOR.Contracts;
 using Microsoft.AspNetCore.Mvc;
 using Starbucks.Application.Categories.Commands;
 using Starbucks.Application.Categories.Queries;
 using Starbucks.Application.Dtos;
-using Starbucks.Domain;
 
 namespace Starbucks.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class CategoryController(IMediator mediator, IMapper mapper) : ControllerBase
+public class CategoryController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
-    private readonly IMapper _mapper = mapper;
 
     /// <summary>
     /// Gets all active categories.
@@ -25,8 +22,7 @@ public class CategoryController(IMediator mediator, IMapper mapper) : Controller
     public async Task<ActionResult<List<CategoryDto>>> GetAll(CancellationToken ct)
     {
         var categories = await _mediator.Send(new CategoryGet.Query(), ct);
-        var response = _mapper.Map<List<Category>, List<CategoryDto>>(categories);
-        return Ok(response);
+        return Ok(categories);
     }
 
     /// <summary>
@@ -46,8 +42,7 @@ public class CategoryController(IMediator mediator, IMapper mapper) : Controller
             return NotFound();
         }
 
-        var response = _mapper.Map<Category, CategoryDto>(category);
-        return Ok(response);
+        return Ok(category);
     }
 
     /// <summary>
@@ -67,8 +62,7 @@ public class CategoryController(IMediator mediator, IMapper mapper) : Controller
             Description = request.Description
         }, ct);
 
-        var response = _mapper.Map<Category, CategoryDto>(category);
-        return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
+        return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
     }
 
     /// <summary>
@@ -96,8 +90,7 @@ public class CategoryController(IMediator mediator, IMapper mapper) : Controller
             return NotFound();
         }
 
-        var response = _mapper.Map<Category, CategoryDto>(category);
-        return Ok(response);
+        return Ok(category);
     }
 
     /// <summary>

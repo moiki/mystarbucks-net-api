@@ -1,19 +1,19 @@
-@Starbucks.Api_HostAddress = http://localhost:5100
+@baseUrl = http://localhost:5100
 
-### Get all categories
-GET {{Starbucks.Api_HostAddress}}/api/Category
+### Category - Get all
+GET {{baseUrl}}/api/Category
 Accept: application/json
 
-### Get category by id
-GET {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+### Category - Get by id
+GET {{baseUrl}}/api/Category/8fd7a4d8-2a9b-4f6d-9a8e-0b7f2d1c3a41
 Accept: application/json
 
-### Get category by id (404 example)
-GET {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff
+### Category - Get by id (404)
+GET {{baseUrl}}/api/Category/00000000-0000-0000-0000-000000000000
 Accept: application/json
 
-### Create category
-POST {{Starbucks.Api_HostAddress}}/api/Category
+### Category - Create
+POST {{baseUrl}}/api/Category
 Content-Type: application/json
 Accept: application/json
 
@@ -22,28 +22,131 @@ Accept: application/json
   "description": "Limited-time drinks"
 }
 
-### Update category
-PUT {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+### Category - Update
+PUT {{baseUrl}}/api/Category/8fd7a4d8-2a9b-4f6d-9a8e-0b7f2d1c3a41
 Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "Coffee Classics",
+  "name": "Hot Coffees",
   "description": "Updated description"
 }
 
-### Update category (404 example)
-PUT {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff
+### Category - Delete (soft delete)
+DELETE {{baseUrl}}/api/Category/8fd7a4d8-2a9b-4f6d-9a8e-0b7f2d1c3a41
+Accept: application/json
+
+### Ingredient - Get all
+GET {{baseUrl}}/api/Ingredient
+Accept: application/json
+
+### Ingredient - Get by id
+GET {{baseUrl}}/api/Ingredient/7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c01
+Accept: application/json
+
+### Ingredient - Get by id (404)
+GET {{baseUrl}}/api/Ingredient/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Ingredient - Create
+POST {{baseUrl}}/api/Ingredient
 Content-Type: application/json
 Accept: application/json
 
 {
-  "name": "Missing",
-  "description": "Does not exist"
+  "name": "Brown Sugar"
 }
 
-### Delete category
-DELETE {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+### Ingredient - Update
+PUT {{baseUrl}}/api/Ingredient/7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c01
+Content-Type: application/json
+Accept: application/json
 
-### Delete category (404 example)
-DELETE {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff
+{
+  "name": "Espresso"
+}
+
+### Ingredient - Delete (soft delete)
+DELETE {{baseUrl}}/api/Ingredient/7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c01
+Accept: application/json
+
+### Coffee - Get all
+GET {{baseUrl}}/api/Coffee
+Accept: application/json
+
+### Coffee - Get by id
+GET {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001
+Accept: application/json
+
+### Coffee - Get by id (404)
+GET {{baseUrl}}/api/Coffee/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Coffee - Create
+POST {{baseUrl}}/api/Coffee
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Test Latte",
+  "description": "Created from HTTP file",
+  "price": 4.95,
+  "image": "https://example.com/test-latte.jpg",
+  "categoryId": "8fd7a4d8-2a9b-4f6d-9a8e-0b7f2d1c3a41"
+}
+
+### Coffee - Create (category not found - 404)
+POST {{baseUrl}}/api/Coffee
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Bad Category Coffee",
+  "description": "Should fail",
+  "price": 4.95,
+  "image": "https://example.com/bad.jpg",
+  "categoryId": "00000000-0000-0000-0000-000000000000"
+}
+
+### Coffee - Update
+PUT {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Caffè Latte",
+  "description": "Updated description",
+  "price": 4.75,
+  "image": "https://globalassets.starbucks.com/digitalassets/products/bev/SBX20190617_CaffeLatte.jpg",
+  "categoryId": "8fd7a4d8-2a9b-4f6d-9a8e-0b7f2d1c3a41"
+}
+
+### Coffee - Delete (soft delete)
+DELETE {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001
+Accept: application/json
+
+### Coffee - Get ingredients
+GET {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001/ingredients
+Accept: application/json
+
+### Coffee - Add ingredient relation
+POST {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001/ingredients
+Content-Type: application/json
+Accept: application/json
+
+{
+  "ingredientId": "7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c20"
+}
+
+### Coffee - Add ingredient relation (conflict - 409)
+POST {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001/ingredients
+Content-Type: application/json
+Accept: application/json
+
+{
+  "ingredientId": "7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c01"
+}
+
+### Coffee - Remove ingredient relation
+DELETE {{baseUrl}}/api/Coffee/a1b2c3d4-e501-4f01-8a01-000000000001/ingredients/7a1d2c3e-4f50-4a6b-8c7d-9e0f1a2b3c20
+Accept: application/json

@@ -1,7 +1,17 @@
 namespace Starbucks.Application.Dtos;
 
-public class IngredientDto
+/// <summary>
+/// Represents an ingredient in API responses.
+/// </summary>
+public sealed record IngredientDto
 {
+    /// <summary>
+    /// Gets the unique identifier of the ingredient.
+    /// </summary>
     public Guid? Id { get; init; }
-    public string? Name { get; set; }
+
+    /// <summary>
+    /// Gets the display name of the ingredient.
+    /// </summary>
+    public string? Name { get; init; }
 }
