@@ -1,6 +1,49 @@
-@Starbucks.Api_HostAddress = http://localhost:5235
+@Starbucks.Api_HostAddress = http://localhost:5100
 
-GET {{Starbucks.Api_HostAddress}}/weatherforecast/
+### Get all categories
+GET {{Starbucks.Api_HostAddress}}/api/Category
 Accept: application/json
 
-###
+### Get category by id
+GET {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### Get category by id (404 example)
+GET {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff
+Accept: application/json
+
+### Create category
+POST {{Starbucks.Api_HostAddress}}/api/Category
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Seasonal",
+  "description": "Limited-time drinks"
+}
+
+### Update category
+PUT {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Coffee Classics",
+  "description": "Updated description"
+}
+
+### Update category (404 example)
+PUT {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Missing",
+  "description": "Does not exist"
+}
+
+### Delete category
+DELETE {{Starbucks.Api_HostAddress}}/api/Category/00000000-0000-0000-0000-000000000001
+
+### Delete category (404 example)
+DELETE {{Starbucks.Api_HostAddress}}/api/Category/ffffffff-ffff-ffff-ffff-ffffffffffff

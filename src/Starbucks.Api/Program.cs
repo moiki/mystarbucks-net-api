@@ -21,6 +21,7 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddApplication();
 
+builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -36,6 +37,7 @@ if (app.Environment.IsDevelopment())
 // Emits one structured summary line per HTTP request instead of the noisy
 // "Request starting/finished" pair from the default hosting diagnostics.
 app.UseSerilogRequestLogging();
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -1,0 +1,6 @@
+<Project>
+  <!-- Temporal: https://github.com/dotnet/sdk/issues/54309. Quitar cuando el SDK lo corrija. -->
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <IntermediateOutputPath>$(IntermediateOutputPath.Replace('\', '/'))</IntermediateOutputPath>
+  </PropertyGroup>
+</Project>
