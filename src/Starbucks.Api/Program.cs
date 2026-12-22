@@ -22,6 +22,8 @@ builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddApplication();
 
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<Starbucks.Api.Infrastructure.ValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<Starbucks.Api.Infrastructure.GlobalExceptionHandler>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

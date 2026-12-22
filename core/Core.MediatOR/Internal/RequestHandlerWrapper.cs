@@ -14,12 +14,27 @@ internal abstract class RequestHandlerWrapper<TResponse>
 internal sealed class RequestHandlerWrapper<TRequest, TResponse> : RequestHandlerWrapper<TResponse>
     where TRequest : IRequest<TResponse>
 {
-        public override Task<TResponse> Handle(
+        public override async Task<TResponse> Handle(
             IRequest<TResponse> request,
             IServiceProvider provider,
             CancellationToken ct)
         {
+            var typedRequest = (TRequest)request;
             var handler = provider.GetRequiredService<IRequestHandler<TRequest, TResponse>>();
-            return handler.Handle((TRequest)request, ct);
+
+            RequestHandlerDelegate<TResponse> pipeline =
+                t => handler.Handle(typedRequest, t == default ? ct : t);
+
+            var behaviors = provider 
+                .GetServices<IPipelineBehavior<TRequest, TResponse>>()
+                .Reverse();
+
+            foreach (var behavior in behaviors)
+            {
+                var next = pipeline;
+                pipeline = t => behavior.Handle(typedRequest, t == default ? ct : t, next);
+            }
+
+            return await pipeline(ct);
         }
     }

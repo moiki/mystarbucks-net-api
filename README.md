@@ -9,16 +9,18 @@ API de ejemplo para un catálogo de Starbucks, construida con .NET 10 y Entity F
 - SQLite para desarrollo local
 - Scalar + OpenAPI para documentación de la API
 - Serilog para logging estructurado y coloreado en consola
+- FluentValidation (validación de commands/queries en pipeline)
 - PostgreSQL (Npgsql) preparado para el despliegue en Azure
 
 ## Estructura
 
 ```
 src/
-  Starbucks.Api/            API HTTP, configuración y arranque
-  Starbucks.Application/    Capa de aplicación
+  Starbucks.Api/            API HTTP, configuración, arranque y manejo de errores HTTP
+  Starbucks.Application/    Capa de aplicación (CQRS, DTOs, validators, behaviors, Result)
   Starbucks.Domain/         Entidades y reglas de dominio
   Starbucks.Persistence/    DbContext, configuraciones EF, migraciones y seed
+core/                       Librerías internas (MediatOR, Mappy)
 docs/                       Documentación operativa
 ```
 
@@ -54,6 +56,13 @@ Al arrancar en `Development`:
 2. Se ejecuta el seed idempotente.
 3. La API queda disponible en `http://localhost:5100`.
 4. Scalar se publica en `http://localhost:5100/scalar/v1`.
+
+## Validación y manejo de errores
+
+- Las requests se validan con **FluentValidation** mediante un `ValidationBehavior` en el pipeline de MediatR (Application). Los validators viven en `src/Starbucks.Application/Validators/` y se registran por ensamblado.
+- Ante errores de validación se lanza `Starbucks.Application.Common.ValidationException` (contrato propio de Application, sin exponer FluentValidation a la Api) y `ValidationExceptionHandler` responde `400 ProblemDetails` con `errors` por campo.
+- `GlobalExceptionHandler` es la última línea de defensa para excepciones inesperadas y responde `500 ProblemDetails` (mensaje genérico en producción; detalle + ambiente explícito en Development).
+- Los fallos esperados de negocio se modelan con `Error/Result` en Application y se traducen a HTTP en Api (`ResultExtensions`).
 
 ## Logging
 
