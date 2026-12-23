@@ -65,10 +65,29 @@ La política CORS se configura por Options Pattern y se liga a la sección `Cors
 - En otros entornos configura los orígenes por variables de entorno/secretos: `Cors__AllowedOrigins__0=https://...`, `Cors__AllowedOrigins__1=https://...`.
 - Scalar corre en el mismo origen de la API (`http://localhost:5100`), por lo que no requiere entrada CORS.
 
+## Frontend (Starbucks.Web)
+
+Frontend de lectura en `src/Starbucks.Web` (React + TypeScript strict + Vite + Tailwind v4, pnpm). Consume la API real (sin mocks) y muestra la carta en inglés.
+
+```bash
+cd src/Starbucks.Web
+cp .env.example .env.development   # VITE_API_URL=http://localhost:5100
+pnpm install
+pnpm dev
+```
+
+Regenerar tipos OpenAPI (con la API corriendo): `pnpm api:types`.
+
 ## Ejecutar la API
 
 ```bash
 dotnet run --project src/Starbucks.Api
+```
+
+Para levantar API + frontend y abrir el navegador en el frontend (no en Scalar):
+
+```bash
+./runapp.sh
 ```
 
 Al arrancar en `Development`:

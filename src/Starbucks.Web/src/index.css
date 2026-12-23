@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bosque: #1e3932;   /* encabezado y texto */
+  --color-verde: #006241;    /* acciones y enlaces */
+  --color-menta: #d4e9e2;    /* selección y fondos suaves */
+  --color-leche: #ffffff;    /* fondo */
+  --color-dorado: #cba258;   /* detalle, solo sobre bosque */
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-leche text-bosque font-sans;
+}

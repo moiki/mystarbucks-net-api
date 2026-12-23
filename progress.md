@@ -192,3 +192,16 @@ dotnet ef dbcontext info --project src/Starbucks.Persistence
 ## Nota de persistencia
 
 Engram no estaba disponible en la sesión (sin servidor MCP conectado), por eso el avance se guarda en este archivo.
+
+## Frontend (Starbucks.Web) — 2026-12-22
+
+- Creado `src/Starbucks.Web` con Vite (`react-ts`) + pnpm.
+- Stack real: React 19, TypeScript `~5.9.3` (strict en `tsconfig.app.json`), Vite 8, Tailwind CSS v4 vía `@tailwindcss/vite`, `openapi-typescript` (dev) para generar tipos.
+- Nota: el scaffold traía TS 7.x; se ajustó a TS 5.9.x porque `openapi-typescript@7.13.0` falló en runtime con TS 7 (`createKeywordTypeNode` undefined). Sin otras dependencias agregadas.
+- Contrato: tipos generados desde `http://localhost:5100/openapi/v1.json` en `src/api/schema.d.ts` (script `pnpm api:types`). No editado a mano.
+- Conexión: `.env.development` / `.env.example` con `VITE_API_URL=http://localhost:5100`. Cliente `fetch` nativo en `src/api/client.ts` (chequea `response.ok`, maneja `ProblemDetails` + `errors`). Componentes no llaman a `fetch`.
+- UI: carta de lectura (categorías, cafés e ingredientes) agrupada por categoría, nav sticky, estados carga/error(reintentar)/vacío. Datos reales de la API; sin mock/hardcode de catálogo. Precio se muestra solo si la API lo entrega.
+- UI en inglés (textos de interfaz); los datos de catálogo se muestran tal como llegan de la API.
+- Script `runapp.sh` en raíz: levanta API en Development y luego frontend, abre el navegador en `http://localhost:5173` (no en Scalar).
+- Validaciones ejecutadas: `pnpm lint` OK; `pnpm build` OK (tsc + vite). `curl` a API confirmó 200 en `/api/Category` y `/api/Coffee`; dev server respondió HTTP 200 en `http://localhost:5173`.
+- No verificado visualmente en navegador (375px/1280px) por limitación del entorno; se usó layout responsive (1 col móvil / 2 cols `md`). CORS no mostró error en la prueba real contra API local.
