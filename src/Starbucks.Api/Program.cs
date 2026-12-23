@@ -1,6 +1,8 @@
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Sinks.SystemConsole.Themes;
+using Starbucks.Api.Infrastructure;
+using Starbucks.Api.Options;
 using Starbucks.Application;
 using Starbucks.Persistence;
 
@@ -20,10 +22,11 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddApplication();
+builder.Services.AddCorsPolicy(builder.Configuration);
 
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<Starbucks.Api.Infrastructure.ValidationExceptionHandler>();
-builder.Services.AddExceptionHandler<Starbucks.Api.Infrastructure.GlobalExceptionHandler>();
+builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -48,6 +51,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+app.UseCors(CorsOptions.PolicyName);
 app.UseAuthorization();
 
 app.MapControllers();

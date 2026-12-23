@@ -1,7 +1,7 @@
 # Progress — Starbucks API
 
 > Última actualización: 2026-12-22
-> Estado: API CRUD completa para Category, Coffee e Ingredient (incluye relación Coffee ↔ Ingredient), con contratos DTO-only en Application y Api sin referencias a Domain. Pipeline de MediatR con logging + validación (FluentValidation) activo; manejo global de excepciones y Result pattern base implementados. Sin tests automatizados todavía. Migración a PostgreSQL/Azure pendiente.
+> Estado: API CRUD completa para Category, Coffee e Ingredient (incluye relación Coffee ↔ Ingredient), con contratos DTO-only en Application y Api sin referencias a Domain. Pipeline de MediatR con logging + validación (FluentValidation) activo; manejo global de excepciones y Result pattern base implementados. CORS configurado con Options Pattern (`CorsOptions`) y orígenes explícitos por entorno. Sin tests automatizados todavía. Migración a PostgreSQL/Azure pendiente.
 
 ## Objetivo
 

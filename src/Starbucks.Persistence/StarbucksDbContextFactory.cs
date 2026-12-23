@@ -1,7 +1,6 @@
-using System;
-using System.IO;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Starbucks.Persistence.Options;
 using Starbucks.Persistence.Seeding;
 
 namespace Starbucks.Persistence;
@@ -10,10 +9,21 @@ public class StarbucksDbContextFactory : IDesignTimeDbContextFactory<StarbucksDb
 {
     public StarbucksDbContext CreateDbContext(string[] args)
     {
-        var connectionString =
-            Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection");
+        var connectionStrings = new ConnectionStringsOptions
+        {
+            PostgresDb = Environment.GetEnvironmentVariable("ConnectionStrings__PostgresDb"),
+            DefaultConnection = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+        };
 
-        if (string.IsNullOrWhiteSpace(connectionString))
+        string connectionString;
+        bool usePostgres;
+
+        if (connectionStrings.UsePostgres() || !string.IsNullOrWhiteSpace(connectionStrings.DefaultConnection))
+        {
+            connectionString = connectionStrings.GetActiveConnectionString();
+            usePostgres = connectionStrings.UsePostgres();
+        }
+        else
         {
             // Keep design-time tooling and the API pointing to the same SQLite file.
             var databasePath = Path.Combine(
@@ -23,14 +33,23 @@ public class StarbucksDbContextFactory : IDesignTimeDbContextFactory<StarbucksDb
                 "starbucks.db");
 
             connectionString = $"Data Source={databasePath}";
+            usePostgres = false;
         }
 
-        var options = new DbContextOptionsBuilder<StarbucksDbContext>()
-            .UseSqlite(connectionString)
-            .UseStarbucksSeeding()
-            .Options;
+        var optionsBuilder = new DbContextOptionsBuilder<StarbucksDbContext>();
 
-        return new StarbucksDbContext(options);
+        if (usePostgres)
+        {
+            optionsBuilder.UseNpgsql(connectionString);
+        }
+        else
+        {
+            optionsBuilder.UseSqlite(connectionString);
+        }
+
+        optionsBuilder.UseStarbucksSeeding();
+
+        return new StarbucksDbContext(optionsBuilder.Options);
     }
 
     private static string FindRepositoryRoot()

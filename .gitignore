@@ -57,3 +57,5 @@ out/
 
 ## Local IDE
 .openidea/
+.neon
+node_modules/

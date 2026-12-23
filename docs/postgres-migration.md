@@ -21,35 +21,36 @@ Motivos:
 - Migraciones: `src/Starbucks.Persistence/Migrations` (generadas para SQLite).
 - Seed: `UseSeeding` / `UseAsyncSeeding` registrados en las opciones del `DbContext`.
 - Arranque: `MigrateAsync()` solo en `Development`.
-- Diseño: `StarbucksDbContextFactory` con connection string desde `ConnectionStrings__DefaultConnection` o `Data Source=starbucks.db`.
+- Diseño: `StarbucksDbContextFactory` resuelve conexión por env vars (`ConnectionStrings__PostgresDb` > `ConnectionStrings__DefaultConnection`) o fallback a `Data Source=starbucks.db`.
 
 ## Pasos para migrar a PostgreSQL
 
 ### 1. Configurar la conexión
 
-Agregar la connection string de PostgreSQL como variable de entorno o secreto del pipeline:
+La conexión se resuelve mediante Options Pattern (`ConnectionStringsOptions`, sección `ConnectionStrings`) en `Starbucks.Persistence`.
+Precedencia: `ConnectionStrings:PostgresDb` (PostgreSQL, recomendado) > `ConnectionStrings:DefaultConnection` (fallback, p. ej. SQLite local).
+
+Configurar la connection string de PostgreSQL como user secret local, variable de entorno o secreto del pipeline:
 
 ```bash
-ConnectionStrings__DefaultConnection="Host=...;Port=5432;Database=starbucks;Username=...;Password=...;SSL Mode=Require"
+# User secrets (local)
+dotnet user-secrets set "ConnectionStrings:PostgresDb" "Host=...;Port=5432;Database=...;Username=...;Password=...;SSL Mode=Require" --project src/Starbucks.Api
+
+# Variable de entorno / pipeline
+ConnectionStrings__PostgresDb="Host=...;Port=5432;Database=starbucks;Username=...;Password=...;SSL Mode=Require"
 ```
 
 No versionar credenciales. Usar Azure Key Vault, GitHub Secrets, Azure DevOps variable groups o Managed Identity según el entorno.
 
-### 2. Cambiar el provider
+### 2. Cambiar/seleccionar el provider
 
-En `src/Starbucks.Api/Program.cs`:
+`AddPersistence` ya selecciona el provider por Options Pattern según la connection string configurada:
+- Si existe `ConnectionStrings:PostgresDb` (user secret / env), usa `UseNpgsql(...)`.
+- Si no, usa `ConnectionStrings:DefaultConnection` con `UseSqlite(...)`.
 
-```csharp
-options.UseNpgsql(connectionString);
-```
+`StarbucksDbContextFactory` aplica la misma regla para `dotnet ef` (lee `ConnectionStrings__PostgresDb` y `ConnectionStrings__DefaultConnection`).
 
-En `src/Starbucks.Persistence/StarbucksDbContextFactory.cs`:
-
-```csharp
-.UseNpgsql(connectionString)
-```
-
-El paquete `Npgsql.EntityFrameworkCore.PostgreSQL` ya está referenciado en `Starbucks.Persistence`.
+Para activar PostgreSQL no se requiere cambiar código: basta con configurar `ConnectionStrings:PostgresDb`. El paquete `Npgsql.EntityFrameworkCore.PostgreSQL` ya está referenciado en `Starbucks.Persistence`.
 
 ### 3. Regenerar las migraciones para PostgreSQL
 

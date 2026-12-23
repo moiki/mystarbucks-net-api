@@ -10,6 +10,7 @@ API de ejemplo para un catálogo de Starbucks, construida con .NET 10 y Entity F
 - Scalar + OpenAPI para documentación de la API
 - Serilog para logging estructurado y coloreado en consola
 - FluentValidation (validación de commands/queries en pipeline)
+- CORS configurado por Options (`CorsOptions`) con orígenes explícitos
 - PostgreSQL (Npgsql) preparado para el despliegue en Azure
 
 ## Estructura
@@ -43,6 +44,26 @@ La conexión de desarrollo vive en `src/Starbucks.Api/appsettings.Development.js
 Para desarrollo se usa SQLite. El archivo `starbucks.db` se crea en el directorio desde el que se ejecuta la API y **no debe versionarse**.
 
 `appsettings.json` no define conexión a propósito: en otros entornos se debe proporcionar `ConnectionStrings__DefaultConnection` como variable de entorno o secreto (en PostgreSQL será la cadena de Npgsql).
+
+## CORS
+
+La política CORS se configura por Options Pattern y se liga a la sección `Cors`:
+
+```json
+{
+  "Cors": {
+    "AllowedOrigins": [
+      "https://frontend.example.com"
+    ]
+  }
+}
+```
+
+- `Program.cs` registra la política con `AddCorsPolicy(configuration)` y la aplica con `UseCors(CorsOptions.PolicyName)` antes de `UseAuthorization()`.
+- Los orígenes deben ser explícitos (sin `*`). La configuración se valida al arrancar (`ValidateOnStart`) y falla rápido si falta o es inválida.
+- En desarrollo (`appsettings.Development.json`) se incluyen `http://localhost:3000` y `http://localhost:5173`.
+- En otros entornos configura los orígenes por variables de entorno/secretos: `Cors__AllowedOrigins__0=https://...`, `Cors__AllowedOrigins__1=https://...`.
+- Scalar corre en el mismo origen de la API (`http://localhost:5100`), por lo que no requiere entrada CORS.
 
 ## Ejecutar la API
 

@@ -76,8 +76,10 @@ Respetar la dirección de dependencias. El dominio no debe referenciar persisten
 
 ## Configuración
 
-- Connection strings y configuración de entorno en `appsettings.json` / `appsettings.Development.json` o variables de entorno.
+- Connection strings se resuelven con Options Pattern (`Starbucks.Persistence.Options.ConnectionStringsOptions`, sección `ConnectionStrings`) dentro de `AddPersistence`. Precedencia: `ConnectionStrings:PostgresDb` (user secrets/env) > `ConnectionStrings:DefaultConnection` (fallback local, p. ej. SQLite).
+- Configuración de entorno en `appsettings.json` / `appsettings.Development.json`, user secrets o variables de entorno (`ConnectionStrings__PostgresDb`, `ConnectionStrings__DefaultConnection`).
 - El logging usa Serilog (`builder.Host.UseSerilog`) y se configura en la sección `Serilog` de `appsettings.json`. No agregues sinks ni formatters alternativos sin necesidad.
+- CORS se configura con Options Pattern: `Options/CorsOptions.cs` (sección `Cors`) + `Infrastructure/CorsDependencyInjection.cs` (`AddCorsPolicy`). Los orígenes vienen solo de configuración/variables de entorno (`Cors__AllowedOrigins__*`); no hardcodear orígenes ni usar `*`. `UseCors(CorsOptions.PolicyName)` va después de `UseExceptionHandler()` y antes de `UseAuthorization()`.
 - Para inspeccionar SQL de EF Core en desarrollo, cambia `Microsoft.EntityFrameworkCore.Database.Command` a `Information`; el valor por defecto es `Warning` para evitar ruido.
 - No versionar archivos `*.db`.
 - No hardcodear secretos ni connection strings de producción.
